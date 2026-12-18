@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+  <meta name="theme-color" content="#190b0c">
+  <meta name="description" content="印相尺 PrintCalc 的放大曝光、局部加光减光与测试条公式、默认示例、适用边界、数据与隐私说明。">
+  <title>公式与边界 · 印相尺 PrintCalc</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="guide.css">
+</head>
+<body>
+  <a class="skip-link" href="#guide">跳到正文</a>
+  <header class="guide-header">
+    <a class="back-link" href="../index.html"><span aria-hidden="true">←</span> 返回印相尺</a>
+    <span class="header-stamp">DARKROOM MANUAL · 02</span>
+  </header>
+
+  <main id="guide">
+    <section class="manual-cover" aria-labelledby="guideTitle">
+      <div class="cover-copy">
+        <p class="cover-kicker">印相尺 · 开灯前的算术</p>
+        <h1 id="guideTitle">公式、假设<br><em>与边界。</em></h1>
+        <p class="cover-lede">暗房里的时间不是玄学，但一个漂亮的结果也不能只靠一条公式。这里把印相尺三种计算的口径、假设和需要试印确认的地方，一次写清楚。</p>
+      </div>
+      <div class="cover-card" aria-label="版本与适用范围">
+        <div class="cover-card-top"><span>DARKROOM REFERENCE</span><span>v1.0.0</span></div>
+        <dl>
+          <div><dt>01</dt><dd>放大<small>放大倍率 · 光圈 · 新曝光时间</small></dd></div>
+          <div><dt>02</dt><dd>加减光<small>加光 · 减光 · 局部与总操作时间</small></dd></div>
+          <div><dt>03</dt><dd>测试条<small>等档梯度 · 揭纸时刻 · 试印顺序</small></dd></div>
+        </dl>
+        <p>只做放大与暗房的曝光算术，不替你判断纸的白、灰与黑。</p>
+      </div>
+    </section>
+
+    <div class="manual-layout">
+      <aside class="toc" aria-label="本页目录">
+        <p class="toc-title">本页目录</p>
+        <ol>
+          <li><a href="#basis"><span>00</span> 先说清三件事</a></li>
+          <li><a href="#enlarge"><span>01</span> 放大：换了参数印多久</a></li>
+          <li><a href="#local"><span>02</span> 加减光：给还是遮</a></li>
+          <li><a href="#strip"><span>03</span> 测试条：一次排好梯度</a></li>
+          <li><a href="#limits"><span>04</span> 输入范围与错误</a></li>
+          <li><a href="#data"><span>05</span> 离线与本地数据</a></li>
+        </ol>
+        <div class="toc-note"><span aria-hidden="true">◉</span><p>本手册是静态网页。不运行脚本，不读取你的输入，也不发送任何请求。</p></div>
+      </aside>
+
+      <article class="manual-body">
+        <section id="basis" class="chapter">
+          <div class="chapter-heading"><span class="chapter-no">00</span><div><p class="chapter-kicker">THREE THINGS FIRST</p><h2>先说清三件事</h2></div></div>
+          <p class="chapter-lede">这些数字是“在受控暗房里，对曝光量的一组实用近似”，不是某一台放大机、某一批相纸的实测曲线，更不保证一条完美的灰阶。</p>
+          <div class="basis-grid">
+            <div class="basis-card"><span class="basis-icon">01</span><h3>曝光是预测，不是保证</h3><p>镜头实际透光、光源色温、相纸批次与药液状态都会影响结果。任何公式都不能代替一张小尺寸试印。</p></div>
+            <div class="basis-card"><span class="basis-icon">02</span><h3>局部是叠加出来的</h3><p>加光与减光改变的是该处最终收到的曝光，不是简单改一个数字。手法、边缘羽化和工具与纸的距离会产生差异。</p></div>
+            <div class="basis-card"><span class="basis-icon">03</span><h3>一格不是一秒</h3><p>测试条的“等档间隔”让每一格与相邻格相差相同的 log₂ 曝光量；实际秒数按几何级数递增，不是每秒一格。</p></div>
+          </div>
+        </section>
+
+        <section id="enlarge" class="chapter">
+          <div class="chapter-heading"><span class="chapter-no">01</span><div><p class="chapter-kicker">ENLARGING EXPOSURE</p><h2>放大：换了参数印多久</h2></div></div>
+          <p class="chapter-lede">先记下一次已经满意的放大曝光：旧曝光时间 <i>T</i><sub>0</sub>（秒）、旧放大倍率 <i>m</i><sub>0</sub>、旧光圈值 <i>N</i><sub>0</sub>。再填入新的放大倍率 <i>m</i><sub>1</sub> 与光圈值 <i>N</i><sub>1</sub>，印相尺给出保持总曝光量不变所需的新时间。</p>
+
+          <h3 class="formula-title">倍率补偿：为什么不是直接成比例</h3>
+          <p>放大倍率是底片/主体在相纸上的线性放大倍数 <i>m</i>。放大倍率越大，镜头离相纸越远，像面上的照度按 (<i>m</i> + 1)² 衰减。因此新旧倍率之间需要补偿的倍率是：</p>
+          <div class="formula">
+            <p>k<sub>倍率</sub> = ((m<sub>1</sub> + 1) ÷ (m<sub>0</sub> + 1))²</p>
+            <p>k<sub>光圈</sub> = (N<sub>1</sub> ÷ N<sub>0</sub>)²</p>
+            <p>总系数 k = k<sub>倍率</sub> · k<sub>光圈</sub></p>
+            <p>T<sub>1</sub> = T<sub>0</sub> · k</p>
+            <p>ΔEV = log₂(k) 档</p>
+          </div>
+          <p>分母中的 <i>N</i> 是光圈值 f-number，不是镜头通光孔径的直径。旧倍率、旧光圈与新倍率、新光圈必须来自同一次有效曝光；如果同时换了相纸、药液、反差滤镜或光源，应重新试印，而不是只改时间。</p>
+
+          <h3 class="formula-title">默认可复算的例子</h3>
+          <p>旧曝光 12 秒、5× 放大、f/8；改成 8× 放大、f/11，其余条件不变。</p>
+          <div class="example">
+            <div class="example-top"><span>默认示例</span><strong>12 秒 · 5× → 8× · f/8 → f/11</strong></div>
+            <div class="example-values">
+              <div><span>放大补偿</span><strong>((8 + 1) ÷ (5 + 1))² = 2.25×</strong></div>
+              <div><span>光圈补偿</span><strong>(11 ÷ 8)² = 1.8906×</strong></div>
+              <div><span>总系数</span><strong>2.25 × 1.8906 = 4.2539×</strong></div>
+              <div><span>新曝光时间</span><strong>12 s × 4.2539 = 51.05 s</strong></div>
+              <div><span>曝光变化</span><strong>约 +2.09 档</strong></div>
+              <div><span>倍率补偿的直觉</span><strong>5× 的像，拉到 8× 不只是 8/5 倍光量</strong></div>
+            </div>
+          </div>
+
+          <div class="callout"><span class="callout-mark">边界</span><p>公式按同一镜头、同一放大机、同一相纸和滤片系统下的有效照度比例估算。它不计镜头在特定光圈下的透射差异、镜头暗角、混光箱均匀度、光源预热漂移、相纸批次与药液衰减；也不处理倒易律失效。放大倍率显著改变时，实际反差和边缘清晰度也可能改变，请把结果当成试印起点，并以试条微调。</p></div>
+        </section>
+
+        <section id="local" class="chapter">
+          <div class="chapter-heading"><span class="chapter-no">02</span><div><p class="chapter-kicker">BURN &amp; DODGE</p><h2>加减光：给还是遮</h2></div></div>
+          <p class="chapter-lede">先确定整张相纸的基准曝光 <i>T</i>（秒），再只对局部区域调整。印相尺用“档”表示加减光的强度 <i>s</i>，也接受小数档；这里的档按 2 倍曝光量计算，而不是某个滤镜或纸品牌的另一套标尺。</p>
+
+          <h3 class="formula-title">加光 BURN：让这一小块更亮</h3>
+          <p>加光是在基准曝光之外，让该区域继续见光。曝光量乘 2<sup>s</sup>，因此该区域的最终曝光为：</p>
+          <div class="formula">
+            <p>局部最终曝光 = T · 2<sup>s</sup></p>
+            <p>额外加光时间 = T · (2<sup>s</sup> − 1)</p>
+            <p>整张相纸总操作时间 = T + 额外时间 = T · 2<sup>s</sup></p>
+          </div>
+          <p>默认：基准 12 秒，局部加光 +1 档。2¹ = 2，所以这一块共收到 12 × 2 = 24 秒，需额外加光 12 秒，整张的总操作时间为 24 秒。</p>
+
+          <h3 class="formula-title">减光 DODGE：让这一小块更暗</h3>
+          <p>减光是在整张基准曝光进行时，让该区域的一部分时间被遮挡。保住的比例是 2<sup>−s</sup>，也就是少收到 1 − 2<sup>−s</sup>；整张基准时间 <i>T</i> 不变：</p>
+          <div class="formula">
+            <p>局部最终曝光 = T · 2<sup>−s</sup></p>
+            <p>保留比例 = 1 ÷ 2<sup>s</sup></p>
+            <p>遮挡时间 = T · (1 − 2<sup>−s</sup>)</p>
+            <p>整张相纸总操作时间 = T（遮挡是其中的一部分）</p>
+          </div>
+          <p>同样以 12 秒、−1 档为例：局部只收到 12 ÷ 2 = 6 秒，期间遮住 6 秒即可；总基准曝光仍为 12 秒。</p>
+
+          <div class="example">
+            <div class="example-top"><span>默认示例</span><strong>基准 12 秒 · 局部 +1 档 · 加光 BURN</strong></div>
+            <div class="example-values">
+              <div><span>光量倍数</span><strong>2 倍</strong></div>
+              <div><span>额外加光</span><strong>12 秒</strong></div>
+              <div><span>局部最终曝光</span><strong>24 秒</strong></div>
+              <div><span>整张总操作时间</span><strong>24 秒</strong></div>
+            </div>
+          </div>
+
+          <div class="callout"><span class="callout-mark">边界</span><p>现实中用手、手形板或加光工具遮挡，边缘会有半影与渐变；手的移动、工具离相纸的距离、镜头口径与出光角度都会改变真实曝光。先做整张基准试条，再选择加光或减光；多次局部叠加的档数应相加，但非均匀区域的效果只能试印确认。极端加减光下相纸也可能偏离单纯的曝光量线性关系，结果仅作操作时间的起点。</p></div>
+        </section>
+
+        <section id="strip" class="chapter">
+          <div class="chapter-heading"><span class="chapter-no">03</span><div><p class="chapter-kicker">TEST STRIP TIMING</p><h2>测试条：一次排好梯度</h2></div></div>
+          <p class="chapter-lede">先设定最短曝光 <i>T</i><sub>min</sub>（秒）、最长曝光 <i>T</i><sub>max</sub>（秒）和格数 <i>n</i>（2–12）。印相尺让相邻两格相差相同的曝光“档位”，而不是相同秒数。</p>
+
+          <h3 class="formula-title">每格曝光时间</h3>
+          <div class="formula">
+            <p>R = T<sub>max</sub> ÷ T<sub>min</sub></p>
+            <p>总档跨度 S = log₂(R)</p>
+            <p>每档间隔 ΔS = S ÷ (n − 1)</p>
+            <p>T<sub>i</sub> = T<sub>min</sub> · R<sup>i ÷ (n − 1)</sup>　（i = 0, 1, …, n − 1）</p>
+            <p>T<sub>0</sub> = T<sub>min</sub>　；　T<sub>n−1</sub> = T<sub>max</sub></p>
+          </div>
+          <p>这里的 <i>n</i> 是曝光梯度中的格数，分母是 <i>n</i> − 1 个间隔。每一个相邻比例相同，为 R<sup>1 ÷ (n−1)</sup>；这保证了从最短到最长铺满全部档位。</p>
+
+          <h3 class="formula-title">什么时候揭开哪一格</h3>
+          <p>实际操作时先把整张测试条完全盖住，从 <i>t</i> = 0 开始计时并揭开最长曝光的那一格；之后在“最长曝光时间 − 该格目标曝光时间”时揭开对应格。这样每一格都累计到自己的目标曝光，并在总时长 <i>T</i><sub>max</sub> 时取出。</p>
+          <div class="formula">
+            <p>揭纸时刻 t<sub>i</sub> = T<sub>max</sub> − T<sub>i</sub></p>
+            <p>最长的一格在 t = 0 揭开；最短的一格在 t = T<sub>max</sub> − T<sub>min</sub> 揭开</p>
+            <p>全部结束：t = T<sub>max</sub>，收走相纸</p>
+          </div>
+          <p>印相尺会把时间轴按揭纸先后排好，直接显示“第几格、目标曝光多少秒”。中途揭开时动作要快，先演练遮光板和计时器；数秒内能完成再开始曝光。</p>
+
+          <div class="example">
+            <div class="example-top"><span>默认示例</span><strong>4 秒 → 32 秒 · 7 格</strong></div>
+            <div class="example-values">
+              <div><span>曝光比</span><strong>32 ÷ 4 = 8×</strong></div>
+              <div><span>总档跨度 / 每格</span><strong>3 档 ÷ 6 = 0.500 档/格</strong></div>
+              <div><span>单格曝光倍率</span><strong>√2 ≈ 1.4142×</strong></div>
+              <div><span>揭纸顺序（t = 0 → 结束）</span><strong>格 7:32s → 格 6:22.63s → 格 5:16s → 格 4:11.31s → 格 3:8s → 格 2:5.66s → 格 1:4s</strong></div>
+              <div><span>对应揭纸时刻</span><strong>0s → 9.373s → 16s → 20.686s → 24s → 26.343s → 28s</strong></div>
+              <div><span>取出相纸</span><strong>32.000s</strong></div>
+            </div>
+          </div>
+
+          <div class="callout"><span class="callout-mark">边界</span><p>测试条假设药液温度、显影时间、搅动和放大机输出在整条曝光期间保持一致。相纸对不同波段的感色性、互易律、湿纸操作延迟和遮光板边缘的漏光也会改变结果；倒计时按显示精度四舍五入，但它不会改变实际曝光模型。印相尺只给出时间表，不读取照片，也不判断哪一格“正确”。</p></div>
+        </section>
+
+        <section id="limits" class="chapter">
+          <div class="chapter-heading"><span class="chapter-no">04</span><div><p class="chapter-kicker">INPUTS &amp; REFUSALS</p><h2>输入范围与错误</h2></div></div>
+          <p class="chapter-lede">输入框接受普通十进制数字（整数或小数）。不接受空值、单位、分数、负号、指数写法、逗号或多余字母；出错时会收起结果并在字段下说明如何修正，禁用的复制按钮不会写出无效时间。</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>模式</th><th>字段</th><th>允许范围（秒 / 倍 / 档 / 格）</th></tr></thead>
+              <tbody>
+                <tr><td rowspan="5">放大</td><td>旧曝光时间</td><td>0.1–7200 秒</td></tr>
+                <tr><td>旧放大倍率 / 新放大倍率</td><td>0.1–40 倍</td></tr>
+                <tr><td>旧光圈 / 新光圈</td><td>0.7–128</td></tr>
+                <tr><td>跨字段</td><td>无；每个输入独立校验</td></tr>
+                <tr><td>恢复默认</td><td>12 秒 · 5× → 8× · f/8 → f/11</td></tr>
+                <tr><td rowspan="4">加光 / 减光</td><td>基准曝光时间</td><td>0.1–7200 秒</td></tr>
+                <tr><td>局部调整档数</td><td>0.1–5 档</td></tr>
+                <tr><td>模式</td><td>加光 BURN 或减光 DODGE，二选一</td></tr>
+                <tr><td>恢复默认</td><td>加光 · 基准 12 秒 · 1 档</td></tr>
+                <tr><td rowspan="4">测试条</td><td>最短曝光时间</td><td>0.1–3600 秒</td></tr>
+                <tr><td>最长曝光时间</td><td>0.2–7200 秒，且必须大于最短曝光</td></tr>
+                <tr><td>格数</td><td>2–12 的整数</td></tr>
+                <tr><td>恢复默认</td><td>4 秒 → 32 秒 · 7 格</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-note">边界值包含在允许范围内；例如 0.1 秒、40 倍、2 格或 5 档合法，0、超过上限、1.5 格或最长等于最短不会参与计算。错误汇总与字段提示会同时出现，修正任一处后实时重算。</p>
+        </section>
+
+        <section id="data" class="chapter">
+          <div class="chapter-heading"><span class="chapter-no">05</span><div><p class="chapter-kicker">OFFLINE &amp; LOCAL DATA</p><h2>离线与本地数据</h2></div></div>
+          <div class="feature-list">
+            <div><span class="feature-mark">＝</span><div><h3>没有服务器，也没有上传</h3><p>计算在你的浏览器本地完成。页面不包含统计、广告、追踪像素或第三方字体；应用的内容安全策略禁止外部连接。页脚源代码链接只在你主动点击后才打开 GitHub。</p></div></div>
+            <div><span class="feature-mark">↻</span><div><h3>自动记住你的输入</h3><p>三组当前数值、上次使用的模式和局部加减光方式保存在此浏览器的 <code>localStorage</code>（键名 <code>printcalc:workspace:v1</code>）。不会跨设备同步，也不会被印相尺发送到别处。清除本站站点数据或使用无痕窗口会移除这些记录。</p></div></div>
+            <div><span class="feature-mark">↓</span><div><h3>可以装到桌面，断网也能算</h3><p>通过 HTTPS 访问时，页面注册同源的 Service Worker，把界面、脚本、图标与本手册预缓存。首次成功加载并激活后，即使断网刷新也能打开并继续计算。离线能力不包括 GitHub 源码链接或你自行添加的其他网址。</p></div></div>
+            <div><span class="feature-mark">▣</span><div><h3>复制只写进你的剪贴板</h3><p>点击“复制这张放大曝光单 / 局部曝光单 / 测试条时刻表”时，印相尺把当前结果整理为纯文字，通过浏览器的剪贴板接口（必要时退回旧式复制）写入。是否粘贴、保存或分享，完全由你决定。</p></div></div>
+          </div>
+          <div class="source-note"><span>印相尺 PrintCalc</span><p>离线摄影计算纸 · 源码与问题反馈见仓库页。公式与边界可能随版本更新，以本页随包的说明为准。</p></div>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <footer class="guide-footer">
+    <a href="../index.html"><span aria-hidden="true">←</span> 回到计算台</a>
+    <p>把开灯前的算术，留在暗房里。</p>
+    <span>PRINTCALC · v1.0.0</span>
+  </footer>
+</body>
+</html>
