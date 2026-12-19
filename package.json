@@ -2,7 +2,7 @@
   "name": "printcalc",
   "version": "1.0.0",
   "private": true,
-  "description": "印相尺 PrintCalc — an offline, privacy-first darkroom exposure calculator for enlarging, local burn/dodge, and test-strip timing.",
+  "description": "印相尺 PrintCalc — 面向传统暗房的离线曝光计算工具，支持放大曝光、局部加减光与测试条时刻表。",
   "license": "MIT",
   "scripts": {
     "test": "node --test tests/calc.test.cjs tests/site.test.cjs",

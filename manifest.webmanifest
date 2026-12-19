@@ -1,7 +1,7 @@
 {
   "name": "印相尺 PrintCalc · 暗房曝光计算纸",
   "short_name": "印相尺",
-  "description": "放大曝光、局部加减光和测试条时刻表的离线暗房计算器。",
+  "description": "面向传统暗房的离线曝光计算工具，支持放大曝光换算、局部加减光与等档测试条时刻表。",
   "lang": "zh-CN",
   "dir": "ltr",
   "start_url": "./",

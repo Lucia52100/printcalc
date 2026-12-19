@@ -1,9 +1,11 @@
 /* Offline shell for PrintCalc. Bump CACHE when any precached public file changes. */
-const CACHE = 'printcalc-static-v1.0.0';
+const CACHE = 'printcalc-static-v1.0.0-r2';
 const SHELL = [
   './',
   './index.html',
   './styles.css',
+  './assets/fonts/noto-sans-sc.woff2',
+  './assets/fonts/noto-serif-sc.woff2',
   './src/calc.js',
   './src/app.js',
   './manifest.webmanifest',

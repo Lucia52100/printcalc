@@ -5,12 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
-  <meta name="theme-color" content="#160b0d">
-  <meta name="description" content="印相尺 PrintCalc：免费的离线暗房曝光计算器。放大倍率与光圈的曝光换算、局部加光与减光，以及可照做的测试条揭纸时刻表。">
-  <meta property="og:title" content="印相尺 PrintCalc · 暗房曝光计算纸">
-  <meta property="og:description" content="放大曝光、局部加减光、测试条：把下一张相纸的时间算清。离线可用，不上传参数。">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#faf9f5">
+  <meta name="description" content="印相尺 PrintCalc 是面向传统暗房的离线曝光计算工具。按放大倍率与光圈换算新曝光时间，计算局部加光、减光及等档测试条揭纸时刻，照片与参数仅在本机处理。">
+  <meta property="og:title" content="印相尺 PrintCalc｜暗房曝光、局部加减光与测试条计算">
+  <meta property="og:description" content="为暗房放大与接触印相提供可复核的曝光换算、局部加光与减光计算，以及等档测试条揭纸时刻表。无需账号，离线可用。">
   <meta property="og:type" content="website">
-  <title>印相尺 PrintCalc · 暗房曝光计算纸</title>
+  <title>印相尺 PrintCalc｜暗房曝光换算与测试条时刻表</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="manifest" href="manifest.webmanifest">
@@ -19,7 +20,7 @@
   <script src="src/app.js" defer></script>
 </head>
 <body>
-  <a class="skip-link" href="#calculator">跳到暗房计算台</a>
+  <a class="skip-link" href="#calculator">直接到暗房曝光计算</a>
   <div class="page-grain" aria-hidden="true"></div>
 
   <header class="site-header">
@@ -35,11 +36,11 @@
       </span>
       <span class="brand-words">
         <span class="brand-name">印相尺</span>
-        <span class="brand-latin">PRINTCALC · DARKROOM NOTES</span>
+        <span class="brand-latin">PRINTCALC · DARKROOM EXPOSURE</span>
       </span>
     </a>
     <div class="header-links">
-      <span class="offline-cue"><span class="cue-dot" aria-hidden="true"></span>离线可用</span>
+      <span class="offline-cue"><span class="cue-dot" aria-hidden="true"></span>离线可用 · 本机计算</span>
       <a class="doc-link" href="docs/GUIDE.html">公式与边界 <span aria-hidden="true">↗</span></a>
     </div>
   </header>
@@ -47,13 +48,13 @@
   <main id="main">
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <p class="eyebrow"><span>DARKROOM OPTICS</span><i aria-hidden="true"></i>随身暗房计算纸</p>
-        <h1 id="hero-title">下一张相纸，<br><em>要亮多久？</em></h1>
-        <p class="lede">放大、局部加减光、测试条，三件事在开灯前就该算清。改一个数，结果当场重算；没有信号，也照样工作。</p>
+        <p class="eyebrow"><span>PRINTCALC / 暗房曝光计算</span><i aria-hidden="true"></i>放大 · 局部曝光 · 测试条</p>
+        <h1 id="hero-title">把暗房曝光，<br><em>变成可核对的数字。</em></h1>
+        <p class="lede">印相尺面向传统暗房的放大与接触印相，提供放大曝光换算、局部加减光与等档测试条揭纸时刻表。输入上一张相纸的曝光记录，即可估算新倍率、新光圈下的时间；没有网络，也能在本机完成计算。</p>
         <ul class="hero-tags" aria-label="产品特点">
-          <li>三组印相计算</li>
-          <li>离线优先</li>
-          <li>不上传照片或参数</li>
+          <li>三组暗房计算</li>
+          <li>离线可用</li>
+          <li>照片与参数仅在本机</li>
         </ul>
       </div>
 
@@ -84,15 +85,15 @@
         <div class="mode-tabs" role="tablist" aria-label="选择计算模式">
           <button class="mode-tab is-active" id="tab-enlarge" type="button" role="tab" aria-selected="true" aria-controls="panel-enlarge" tabindex="0" data-mode="enlarge">
             <span class="mode-no">01</span>
-            <span class="mode-copy"><strong>放大</strong><small>换倍率 · 换光圈</small></span>
+            <span class="mode-copy"><strong>放大曝光</strong><small>倍率与光圈换算</small></span>
           </button>
           <button class="mode-tab" id="tab-local" type="button" role="tab" aria-selected="false" aria-controls="panel-local" tabindex="-1" data-mode="local">
             <span class="mode-no">02</span>
-            <span class="mode-copy"><strong>加减光</strong><small>局部留亮 · 压暗</small></span>
+            <span class="mode-copy"><strong>局部加减光</strong><small>加光与减光时间</small></span>
           </button>
           <button class="mode-tab" id="tab-strip" type="button" role="tab" aria-selected="false" aria-controls="panel-strip" tabindex="-1" data-mode="strip">
             <span class="mode-no">03</span>
-            <span class="mode-copy"><strong>测试条</strong><small>一段曝光 · 一次找对</small></span>
+            <span class="mode-copy"><strong>测试条</strong><small>等档揭纸时刻表</small></span>
           </button>
         </div>
         <div class="save-cue"><span class="pulse-dot" aria-hidden="true"></span><span id="save-cue-text">已自动保存在本机</span></div>
@@ -103,8 +104,8 @@
           <form class="input-sheet" id="enlarge-form" novalidate autocomplete="off">
             <div class="sheet-intro">
               <p class="kicker">ENLARGING EXPOSURE / 01</p>
-              <h2>放大机换了参数，<br>这张要印多久？</h2>
-              <p>用上一张相纸的曝光记录，换算新放大倍率与光圈下的时间。焦距会在倍率比中抵消，不必输入。</p>
+              <h2>按照新的倍率与光圈，<br>换算所需曝光时间。</h2>
+              <p>以一张相纸的曝光记录为基准，按薄透镜与点光源近似，计算新放大倍率与光圈下的曝光时间。焦距在倍率比中抵消，无需输入。</p>
             </div>
 
             <div class="field-grid field-grid--enlarge">
@@ -145,7 +146,7 @@
           <div class="result-stage" aria-live="polite">
             <div class="invalid-box" id="enlarge-invalid" hidden>
               <p class="invalid-kicker">EXPOSURE NOT READY</p>
-              <h3>这几个数还需要核对</h3>
+              <h3>部分输入超出可计算范围</h3>
               <p>修正左侧标出的输入后，曝光建议会立即恢复。</p>
               <ul id="enlarge-issues"></ul>
             </div>
@@ -168,7 +169,7 @@
                 <div class="metric"><span>总曝光系数</span><strong id="enlarge-total-factor"></strong><small id="enlarge-stops"></small></div>
               </div>
               <div class="working">
-                <p class="working-title">这笔账怎么算</p>
+                <p class="working-title">计算过程</p>
                 <ol class="steps" id="enlarge-steps"></ol>
               </div>
               <p class="result-note">模型按薄透镜与点光源近似：时间 ∝ (1 + 倍率)² × 光圈值²。忽略放大头余弦衰减、镜头透过率与相纸倒易律失效；大幅换倍率或换镜头后，先做一张试条。</p>
@@ -181,12 +182,12 @@
           <form class="input-sheet" id="local-form" novalidate autocomplete="off">
             <div class="sheet-intro">
               <p class="kicker">LOCAL EXPOSURE / 02</p>
-              <h2>这一小块，<br>该多给还是该遮住？</h2>
-              <p>先定整张相纸的基准曝光，再算局部的手上动作。加光是把天空压暗；减光是把阴影留亮。</p>
+              <h2>计算局部加光与减光，<br>控制画面中的明暗关系。</h2>
+              <p>先设定整张相纸的基准曝光，再选择局部调整方式与档数。加光用于增加局部曝光、压暗高光区域；减光通过局部遮挡保留更多暗部细节。</p>
             </div>
 
             <fieldset class="method-field">
-              <legend>局部要往哪边调？</legend>
+              <legend>选择局部曝光方式</legend>
               <div class="method-options">
                 <label class="method-option">
                   <input id="local-method-burn" type="radio" name="method" value="burn" checked>
@@ -231,7 +232,7 @@
           <div class="result-stage" aria-live="polite">
             <div class="invalid-box" id="local-invalid" hidden>
               <p class="invalid-kicker">LOCAL MASK NOT READY</p>
-              <h3>先把基准和档数核对好</h3>
+              <h3>请核对基准曝光与档数</h3>
               <p>基准曝光应为正数，档数在 0.1–5 之间；修正后结果会立即回来。</p>
               <ul id="local-issues"></ul>
             </div>
@@ -252,7 +253,7 @@
                 <div class="metric"><span id="local-m3-label"></span><strong id="local-m3-value"></strong><small id="local-m3-note"></small></div>
               </div>
               <div class="working">
-                <p class="working-title">这笔账怎么算</p>
+                <p class="working-title">计算过程</p>
                 <ol class="steps" id="local-steps"></ol>
               </div>
               <p class="result-note" id="local-note"></p>
@@ -265,8 +266,8 @@
           <form class="input-sheet" id="strip-form" novalidate autocomplete="off">
             <div class="sheet-intro">
               <p class="kicker">TEST STRIP / 03</p>
-              <h2>一张相纸，<br>找到落在纸上的那一下。</h2>
-              <p>给最短与最长试曝光，自动排出等档间距的揭纸时刻表。所有格子共享一条总时间线，不必分别计时。</p>
+              <h2>把一张相纸分成若干格，<br>排出一张等档测试条。</h2>
+              <p>输入最短与最长曝光，自动生成等档间距的揭纸时刻表。所有格共用同一条总时间线，适合在正式放相前确定合适的曝光范围。</p>
             </div>
 
             <div class="field-trio">
@@ -304,7 +305,7 @@
           <div class="result-stage" aria-live="polite">
             <div class="invalid-box" id="strip-invalid" hidden>
               <p class="invalid-kicker">TEST STRIP NOT READY</p>
-              <h3>这条时间线还排不出来</h3>
+              <h3>当前参数无法生成时刻表</h3>
               <p>最长曝光必须大于最短曝光；格数取 2–12 的整数。修正后时刻表会立即恢复。</p>
               <ul id="strip-issues"></ul>
             </div>
@@ -325,7 +326,7 @@
                 <div class="timeline-finish"><span aria-hidden="true">■</span><strong id="strip-finish"></strong></div>
               </div>
               <div class="working">
-                <p class="working-title">这张表怎么排的</p>
+                <p class="working-title">时刻表推导</p>
                 <ol class="steps" id="strip-steps"></ol>
               </div>
               <p class="result-note">操作：先把相纸分格并全部遮住；t = 0 只露出最久的一格并启动计时，随后按表依次揭开相邻格，到最长曝光时刻结束。格宽、光源均匀度和边缘漏光都会影响读数；这是一条定位梯，不是严格的分区曝光测试。</p>
@@ -334,13 +335,13 @@
           </div>
         </section>
       </div>
-      <p class="privacy-line"><span aria-hidden="true">◉</span> 所有输入只留在这台设备的浏览器里。没有账号、统计、广告或第三方请求；工具只做印相曝光算术，不替代实际试条。</p>
+      <p class="privacy-line"><span aria-hidden="true">◉</span> 所有输入仅保存在当前设备的浏览器中。无账号、无统计、无广告、无第三方请求。计算结果用于曝光估算，实际放相请结合试条与设备条件核对。</p>
     </section>
   </main>
 
   <footer class="site-footer">
     <div class="footer-brand"><strong>印相尺</strong><span>PRINTCALC</span></div>
-    <p>把开灯前的算术，留在暗房里。</p>
+    <p>为暗房放大与接触印相，提供可复核的曝光计算。</p>
     <div class="footer-links"><a href="docs/GUIDE.html">公式、假设与边界</a><a href="https://github.com/Lucia52100/printcalc" rel="noreferrer">源代码 <span aria-hidden="true">↗</span></a></div>
   </footer>
 

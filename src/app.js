@@ -206,11 +206,11 @@
     const visual = document.querySelector('.local-visual');
     visual.classList.toggle('is-dodge', !isBurn);
     setText('local-context', `局部${isBurn ? '加光' : '减光'} ${isBurn ? '+' : '−'}${fmt(r.stops)} 档 · 整张基准 ${fmt(r.baseTime)} 秒`);
-    setText('local-caption', isBurn ? '这一块需要额外加光' : '这一块需要遮住的时间');
+    setText('local-caption', isBurn ? '建议局部补充曝光' : '建议局部遮挡时间');
     setText('local-headline', headline(isBurn ? r.extraTime : r.dodgeTime));
     setText('local-deck', isBurn
-      ? `这块最终收到基准的 ${fmt(r.factor, 3)} 倍曝光；整张相纸的总操作时间变为 ${fmt(r.totalTime, 3)} 秒。`
-      : `遮住后，这块只收到基准的 ${fmt(r.retainedFraction, 3)} 倍曝光；整张相纸的基准时间仍是 ${fmt(r.baseTime, 3)} 秒。`);
+      ? `局部最终获得基准的 ${fmt(r.factor, 3)} 倍曝光；整张相纸的操作总时间为 ${fmt(r.totalTime, 3)} 秒。`
+      : `遮挡后，局部保留基准的 ${fmt(r.retainedFraction, 3)} 倍曝光；整张相纸的基准时间保持 ${fmt(r.baseTime, 3)} 秒。`);
 
     const max = Math.max(r.baseTime, r.totalTime);
     const baseBar = byId('local-bar-base');
