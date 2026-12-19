@@ -1,15 +1,15 @@
 {
-  "name": "印相尺 PrintCalc · 暗房曝光计算纸",
+  "name": "印相尺 PrintCalc · 暗房曝光计算工具",
   "short_name": "印相尺",
-  "description": "面向传统暗房的离线曝光计算工具，支持放大曝光换算、局部加减光与等档测试条时刻表。",
+  "description": "给暗房放大与接触印相用的离线计算工具，可换算放大曝光、局部加减光，并排出等档测试条的揭纸时刻。",
   "lang": "zh-CN",
   "dir": "ltr",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#160b0d",
-  "theme_color": "#160b0d",
+  "background_color": "#eef0ec",
+  "theme_color": "#0b0c0c",
   "categories": ["utilities", "photo", "productivity"],
   "icons": [
     {

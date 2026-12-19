@@ -54,7 +54,7 @@ test('calculator module is pure and app code contains no network APIs', () => {
 
 test('PWA manifest, icons and offline shell are complete and same-origin', () => {
   const manifest = JSON.parse(read('manifest.webmanifest'));
-  assert.equal(manifest.name, '印相尺 PrintCalc · 暗房曝光计算纸');
+  assert.equal(manifest.name, '印相尺 PrintCalc · 暗房曝光计算工具');
   assert.equal(manifest.short_name, '印相尺');
   assert.equal(manifest.start_url, './');
   assert.equal(manifest.scope, './');
@@ -63,9 +63,9 @@ test('PWA manifest, icons and offline shell are complete and same-origin', () =>
     assert.ok(!/^https?:/i.test(icon.src));
     assert.ok(fs.existsSync(path.join(root, icon.src)), `missing manifest icon: ${icon.src}`);
   }
-  assert.match(sw, /const CACHE = 'printcalc-static-v1\.0\.0'/);
+  assert.match(sw, /const CACHE = 'printcalc-static-v1\.1\.0(?:-r\d+)?'/);
   const core = [...sw.matchAll(/^\s*'([^']+)',$/gm)].map((match) => match[1]);
-  assert.equal(core.length, 10, 'core cache list present');
+  assert.equal(core.length, 13, 'core cache list present');
   for (const ref of core) {
     assert.ok(fs.existsSync(ref === './' ? path.join(root, 'index.html') : path.join(root, ref)), `missing SW precache entry: ${ref}`);
   }

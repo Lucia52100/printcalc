@@ -1,8 +1,8 @@
 {
   "name": "printcalc",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
-  "description": "印相尺 PrintCalc — 面向传统暗房的离线曝光计算工具，支持放大曝光、局部加减光与测试条时刻表。",
+  "description": "印相尺 PrintCalc：给暗房放大与接触印相用的离线曝光计算工具，含放大曝光换算、局部加减光与等档测试条时刻表。",
   "license": "MIT",
   "scripts": {
     "test": "node --test tests/calc.test.cjs tests/site.test.cjs",

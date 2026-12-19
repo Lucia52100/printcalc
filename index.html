@@ -6,12 +6,12 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
   <meta name="color-scheme" content="light">
-  <meta name="theme-color" content="#faf9f5">
-  <meta name="description" content="印相尺 PrintCalc 是面向传统暗房的离线曝光计算工具。按放大倍率与光圈换算新曝光时间，计算局部加光、减光及等档测试条揭纸时刻，照片与参数仅在本机处理。">
+  <meta name="theme-color" content="#0b0c0c">
+  <meta name="description" content="印相尺 PrintCalc 是给传统暗房用的离线计算工具。按新的放大倍率与光圈换算曝光时间，估算局部加光、减光所需秒数，并把等档测试条排成揭纸时刻表。打开就能算，参数只保存在这台设备。">
   <meta property="og:title" content="印相尺 PrintCalc｜暗房曝光、局部加减光与测试条计算">
-  <meta property="og:description" content="为暗房放大与接触印相提供可复核的曝光换算、局部加光与减光计算，以及等档测试条揭纸时刻表。无需账号，离线可用。">
+  <meta property="og:description" content="给放大机与相纸用的三组暗房计算：放大曝光换算、局部加光与减光、等档测试条揭纸时刻表。无需账号，离线可用，参数只保存在本机。">
   <meta property="og:type" content="website">
-  <title>印相尺 PrintCalc｜暗房曝光换算与测试条时刻表</title>
+  <title>印相尺 PrintCalc｜暗房曝光、局部加减光与测试条计算</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="manifest" href="manifest.webmanifest">
@@ -25,59 +25,33 @@
 
   <header class="site-header">
     <a class="brand" href="./" aria-label="印相尺 PrintCalc 首页">
-      <span class="brand-seal" aria-hidden="true">
-        <svg viewBox="0 0 44 44" width="44" height="44" role="presentation">
-          <circle cx="22" cy="22" r="17" fill="none" stroke="currentColor" stroke-width="2.2"/>
-          <circle cx="22" cy="22" r="11.5" fill="none" stroke="currentColor" stroke-width="1.4" opacity=".55"/>
-          <path d="M22 7v5M22 32v5M7 22h5M32 22h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-          <path d="M22 22l7-6" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/>
-          <circle cx="22" cy="22" r="2.7" fill="currentColor"/>
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 44 44" width="44" height="44" focusable="false">
+          <rect width="44" height="44" fill="currentColor"/>
+          <path d="M8 8h28v28H8z" fill="none" stroke="#f5f7f4" stroke-width="1.2"/>
+          <circle cx="22" cy="22" r="7.5" fill="none" stroke="#f5f7f4" stroke-width="1.6"/>
+          <circle cx="22" cy="22" r="2.6" fill="#e03224"/>
+          <path d="M22 4v7M22 33v7M4 22h7M33 22h7" fill="none" stroke="#f5f7f4" stroke-width="1.4"/>
         </svg>
       </span>
       <span class="brand-words">
         <span class="brand-name">印相尺</span>
-        <span class="brand-latin">PRINTCALC · DARKROOM EXPOSURE</span>
+        <span class="brand-latin">PRINTCALC / 暗房印相计算</span>
       </span>
     </a>
-    <div class="header-links">
+    <div class="header-tools">
       <span class="offline-cue"><span class="cue-dot" aria-hidden="true"></span>离线可用 · 本机计算</span>
-      <a class="doc-link" href="docs/GUIDE.html">公式与边界 <span aria-hidden="true">↗</span></a>
+      <button class="intro-trigger" id="intro-trigger" type="button" aria-haspopup="dialog" aria-controls="intro-dialog" aria-expanded="false">工具介绍<span class="trigger-arrow" aria-hidden="true">↗</span></button>
     </div>
   </header>
 
   <main id="main">
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-copy">
-        <p class="eyebrow"><span>PRINTCALC / 暗房曝光计算</span><i aria-hidden="true"></i>放大 · 局部曝光 · 测试条</p>
-        <h1 id="hero-title">把暗房曝光，<br><em>变成可核对的数字。</em></h1>
-        <p class="lede">印相尺面向传统暗房的放大与接触印相，提供放大曝光换算、局部加减光与等档测试条揭纸时刻表。输入上一张相纸的曝光记录，即可估算新倍率、新光圈下的时间；没有网络，也能在本机完成计算。</p>
-        <ul class="hero-tags" aria-label="产品特点">
-          <li>三组暗房计算</li>
-          <li>离线可用</li>
-          <li>照片与参数仅在本机</li>
-        </ul>
+    <section class="masthead-index" aria-labelledby="page-title">
+      <div class="masthead-lead">
+        <p class="masthead-kicker"><span class="index-tag">DARKROOM WORKBOOK</span><span>印相工作台 / 三组现场计算</span></p>
+        <h1 id="page-title">暗房曝光计算与测试条时刻表</h1>
       </div>
-
-      <div class="timer-scene" aria-hidden="true">
-        <div class="timer-glow"></div>
-        <div class="timer-plate">
-          <span class="plate-caption plate-caption--top">SAFELIGHT · TIMER</span>
-          <div class="timer-ring">
-            <span class="timer-tick timer-tick--top">0</span>
-            <span class="timer-tick timer-tick--right">8</span>
-            <span class="timer-tick timer-tick--bottom">16</span>
-            <span class="timer-tick timer-tick--left">24</span>
-            <span class="timer-hand"></span>
-            <span class="timer-hub"></span>
-            <div class="timer-readout">
-              <small>曝光计时</small>
-              <strong>00:32</strong>
-              <span>7 格 · 每格 ½ 档</span>
-            </div>
-          </div>
-          <span class="plate-caption plate-caption--bottom">FRAME 04 <i></i> PAPER ON EASEL</span>
-        </div>
-      </div>
+      <p class="masthead-deck">印上一张照片用了 12 秒。现在换放大倍率、收小光圈，或者只提亮一角。三组计算就放在这一页：写好上一张相纸的条件，按下一次的快门之前，先知道该曝光多久、什么时候揭开相纸。打开就能算，数据只留在这台设备。</p>
     </section>
 
     <section class="workbench" id="calculator" aria-label="暗房计算工作台">
@@ -89,54 +63,73 @@
           </button>
           <button class="mode-tab" id="tab-local" type="button" role="tab" aria-selected="false" aria-controls="panel-local" tabindex="-1" data-mode="local">
             <span class="mode-no">02</span>
-            <span class="mode-copy"><strong>局部加减光</strong><small>加光与减光时间</small></span>
+            <span class="mode-copy"><strong>局部加减光</strong><small>加光与遮挡秒数</small></span>
           </button>
           <button class="mode-tab" id="tab-strip" type="button" role="tab" aria-selected="false" aria-controls="panel-strip" tabindex="-1" data-mode="strip">
             <span class="mode-no">03</span>
             <span class="mode-copy"><strong>测试条</strong><small>等档揭纸时刻表</small></span>
           </button>
         </div>
-        <div class="save-cue"><span class="pulse-dot" aria-hidden="true"></span><span id="save-cue-text">已自动保存在本机</span></div>
+        <div class="bar-status">
+          <div class="save-cue"><span class="pulse-dot" aria-hidden="true"></span><span id="save-cue-text">已自动保存在本机</span></div>
+          <aside class="proof-dock" id="proof-dock" aria-label="实时计算结果">
+            <div class="dock-meta">
+              <span class="dock-eyebrow">实时结果 / PROOF</span>
+              <strong id="dock-label">建议新曝光</strong>
+            </div>
+            <p class="dock-reading"><strong id="dock-value">51.05</strong><span id="dock-unit">秒</span></p>
+            <a class="dock-link" id="dock-link" href="#enlarge-result">看完整推算 <span aria-hidden="true">↓</span></a>
+          </aside>
+        </div>
       </div>
 
       <div class="panels">
         <section class="mode-panel" id="panel-enlarge" role="tabpanel" aria-labelledby="tab-enlarge" tabindex="0">
           <form class="input-sheet" id="enlarge-form" novalidate autocomplete="off">
             <div class="sheet-intro">
-              <p class="kicker">ENLARGING EXPOSURE / 01</p>
-              <h2>按照新的倍率与光圈，<br>换算所需曝光时间。</h2>
-              <p>以一张相纸的曝光记录为基准，按薄透镜与点光源近似，计算新放大倍率与光圈下的曝光时间。焦距在倍率比中抵消，无需输入。</p>
+              <p class="kicker"><span>01</span> ENLARGING EXPOSURE / 放大曝光</p>
+              <h2>按新倍率与新光圈换算曝光时间</h2>
+              <p>以一张相纸的曝光记录为基准，按薄透镜与点光源近似计算。焦距在倍率比中抵消，不用输入。</p>
             </div>
 
-            <div class="field-grid field-grid--enlarge">
-              <div class="field">
-                <label for="enlarge-oldTime">旧曝光时间</label>
-                <div class="control"><input id="enlarge-oldTime" name="oldTime" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="12" aria-describedby="enlarge-oldTime-error"><span class="unit">秒</span></div>
-                <span class="field-error" id="enlarge-oldTime-error" data-error-for="enlarge-oldTime"></span>
-              </div>
-              <div class="field">
-                <label for="enlarge-oldMag">旧放大倍率</label>
-                <div class="control"><input id="enlarge-oldMag" name="oldMag" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="5" aria-describedby="enlarge-oldMag-error"><span class="unit">×</span></div>
-                <span class="field-error" id="enlarge-oldMag-error" data-error-for="enlarge-oldMag"></span>
-              </div>
-              <div class="field">
-                <label for="enlarge-oldAperture">旧光圈</label>
-                <div class="control"><span class="prefix">f/</span><input id="enlarge-oldAperture" name="oldAperture" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="8" aria-describedby="enlarge-oldAperture-error"></div>
-                <span class="field-error" id="enlarge-oldAperture-error" data-error-for="enlarge-oldAperture"></span>
-              </div>
-              <div class="field">
-                <label for="enlarge-newMag">新放大倍率</label>
-                <div class="control"><input id="enlarge-newMag" name="newMag" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="8" aria-describedby="enlarge-newMag-error"><span class="unit">×</span></div>
-                <span class="field-error" id="enlarge-newMag-error" data-error-for="enlarge-newMag"></span>
-              </div>
-              <div class="field">
-                <label for="enlarge-newAperture">新光圈</label>
-                <div class="control"><span class="prefix">f/</span><input id="enlarge-newAperture" name="newAperture" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="11" aria-describedby="enlarge-newAperture-error"></div>
-                <span class="field-error" id="enlarge-newAperture-error" data-error-for="enlarge-newAperture"></span>
+            <div class="fields-block">
+              <p class="fields-label"><span>旧记录</span><small>相纸已经得到的曝光</small></p>
+              <div class="field-row field-row--three">
+                <div class="field">
+                  <label for="enlarge-oldTime">旧曝光时间</label>
+                  <div class="control"><input id="enlarge-oldTime" name="oldTime" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="12" aria-describedby="enlarge-oldTime-error"><span class="unit">秒</span></div>
+                  <span class="field-error" id="enlarge-oldTime-error" data-error-for="enlarge-oldTime"></span>
+                </div>
+                <div class="field">
+                  <label for="enlarge-oldMag">旧放大倍率</label>
+                  <div class="control"><input id="enlarge-oldMag" name="oldMag" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="5" aria-describedby="enlarge-oldMag-error"><span class="unit">×</span></div>
+                  <span class="field-error" id="enlarge-oldMag-error" data-error-for="enlarge-oldMag"></span>
+                </div>
+                <div class="field">
+                  <label for="enlarge-oldAperture">旧光圈</label>
+                  <div class="control"><span class="prefix">f/</span><input id="enlarge-oldAperture" name="oldAperture" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="8" aria-describedby="enlarge-oldAperture-error"></div>
+                  <span class="field-error" id="enlarge-oldAperture-error" data-error-for="enlarge-oldAperture"></span>
+                </div>
               </div>
             </div>
 
-            <p class="sheet-note"><span aria-hidden="true">◉</span> 默认示例：12 秒的 5× 记录，准备改成 8×、f/11。倍率按放大机镜头到底片的成像关系计；0.1–40×，光圈 0.7–128。</p>
+            <div class="fields-block fields-block--new">
+              <p class="fields-label"><span>新设置</span><small>这次准备使用</small></p>
+              <div class="field-row field-row--two">
+                <div class="field">
+                  <label for="enlarge-newMag">新放大倍率</label>
+                  <div class="control"><input id="enlarge-newMag" name="newMag" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="8" aria-describedby="enlarge-newMag-error"><span class="unit">×</span></div>
+                  <span class="field-error" id="enlarge-newMag-error" data-error-for="enlarge-newMag"></span>
+                </div>
+                <div class="field">
+                  <label for="enlarge-newAperture">新光圈</label>
+                  <div class="control"><span class="prefix">f/</span><input id="enlarge-newAperture" name="newAperture" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="11" aria-describedby="enlarge-newAperture-error"></div>
+                  <span class="field-error" id="enlarge-newAperture-error" data-error-for="enlarge-newAperture"></span>
+                </div>
+              </div>
+            </div>
+
+            <p class="sheet-note"><span class="note-mark" aria-hidden="true">注</span>默认示例为 12 秒、5×、f/8 的旧记录，改到 8×、f/11。倍率按放大机镜头到底片的成像关系计，取 0.1–40×；光圈取 0.7–128。</p>
             <div class="sheet-actions">
               <button class="reset-btn" type="button" data-reset="enlarge"><span aria-hidden="true">↺</span> 恢复本组默认值</button>
               <span class="live-note">输入时自动计算</span>
@@ -145,13 +138,13 @@
 
           <div class="result-stage" aria-live="polite">
             <div class="invalid-box" id="enlarge-invalid" hidden>
-              <p class="invalid-kicker">EXPOSURE NOT READY</p>
-              <h3>部分输入超出可计算范围</h3>
-              <p>修正左侧标出的输入后，曝光建议会立即恢复。</p>
+              <p class="invalid-kicker">输入有误 / CHECK INPUTS</p>
+              <h3>先修正标出的输入</h3>
+              <p>旧曝光时间取 0.1–7200 秒，倍率取 0.1–40×，光圈取 0.7–128。改正后，曝光建议会立即恢复。</p>
               <ul id="enlarge-issues"></ul>
             </div>
             <article class="result-card" id="enlarge-result">
-              <div class="result-top"><span class="result-tag">EXPOSURE / 放大</span><span class="status">实时精算</span></div>
+              <div class="result-top"><span class="result-tag">放大曝光 / EXPOSURE</span><span class="status">随输入更新</span></div>
               <p class="result-context" id="enlarge-context"></p>
               <p class="result-caption">建议新曝光</p>
               <p class="result-headline"><span id="enlarge-headline"></span><small>秒</small></p>
@@ -172,8 +165,8 @@
                 <p class="working-title">计算过程</p>
                 <ol class="steps" id="enlarge-steps"></ol>
               </div>
-              <p class="result-note">模型按薄透镜与点光源近似：时间 ∝ (1 + 倍率)² × 光圈值²。忽略放大头余弦衰减、镜头透过率与相纸倒易律失效；大幅换倍率或换镜头后，先做一张试条。</p>
-              <button class="copy-btn" type="button" data-copy="enlarge"><span aria-hidden="true">▣</span> 复制这张放大曝光单</button>
+              <p class="result-note">模型按薄透镜与点光源近似：时间与 (1 + 倍率)²、光圈值² 成正比。未计入镜头透过率、放大头余弦衰减与相纸倒易律失效；大幅换倍率或换镜头后，先做一张试条。</p>
+              <button class="copy-btn" type="button" data-copy="enlarge"><span class="copy-mark" aria-hidden="true">▣</span> 复制这张放大曝光单</button>
             </article>
           </div>
         </section>
@@ -181,13 +174,13 @@
         <section class="mode-panel" id="panel-local" role="tabpanel" aria-labelledby="tab-local" tabindex="0" hidden>
           <form class="input-sheet" id="local-form" novalidate autocomplete="off">
             <div class="sheet-intro">
-              <p class="kicker">LOCAL EXPOSURE / 02</p>
-              <h2>计算局部加光与减光，<br>控制画面中的明暗关系。</h2>
-              <p>先设定整张相纸的基准曝光，再选择局部调整方式与档数。加光用于增加局部曝光、压暗高光区域；减光通过局部遮挡保留更多暗部细节。</p>
+              <p class="kicker"><span>02</span> LOCAL EXPOSURE / 局部加减光</p>
+              <h2>按基准曝光算局部加光或遮挡秒数</h2>
+              <p>先定整张相纸的基准曝光，再选加光或减光与档数。加光让这一块更暗，减光让这一块更亮；两者都按同一张相纸的显影结果估算。</p>
             </div>
 
             <fieldset class="method-field">
-              <legend>选择局部曝光方式</legend>
+              <legend>局部调整方式</legend>
               <div class="method-options">
                 <label class="method-option">
                   <input id="local-method-burn" type="radio" name="method" value="burn" checked>
@@ -201,7 +194,7 @@
               <span class="field-error" id="local-method-error" data-error-for="local-method"></span>
             </fieldset>
 
-            <div class="field-pair">
+            <div class="field-row field-row--two">
               <div class="field">
                 <label for="local-baseTime">整张的基准曝光</label>
                 <div class="control"><input id="local-baseTime" name="baseTime" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="12" aria-describedby="local-baseTime-error"><span class="unit">秒</span></div>
@@ -214,15 +207,15 @@
               </div>
             </div>
             <div class="preset-line">
-              <span>常用档数</span>
+              <span class="preset-label">常用档数</span>
               <div class="preset-row" role="group" aria-label="常用局部调整档数">
-                <button type="button" class="chip" data-local-stops="0.5">½ 档</button>
-                <button type="button" class="chip" data-local-stops="1">1 档</button>
-                <button type="button" class="chip" data-local-stops="1.5">1½ 档</button>
-                <button type="button" class="chip" data-local-stops="2">2 档</button>
+                <button type="button" class="chip" data-local-stops="0.5" aria-pressed="false">½ 档</button>
+                <button type="button" class="chip" data-local-stops="1" aria-pressed="true">1 档</button>
+                <button type="button" class="chip" data-local-stops="1.5" aria-pressed="false">1½ 档</button>
+                <button type="button" class="chip" data-local-stops="2" aria-pressed="false">2 档</button>
               </div>
             </div>
-            <p class="sheet-note"><span aria-hidden="true">◉</span> 每 +1 档 = 光量 ×2。默认示例：整张印 12 秒，给局部加 1 档；切到减光时，同一档数改为计算遮光时间。</p>
+            <p class="sheet-note"><span class="note-mark" aria-hidden="true">注</span>每 +1 档，光量变为 2 倍。默认示例：整张印 12 秒，局部加 1 档。切到减光时，同一档数改为计算遮住的时间。</p>
             <div class="sheet-actions">
               <button class="reset-btn" type="button" data-reset="local"><span aria-hidden="true">↺</span> 恢复本组默认值</button>
               <span class="live-note">输入时自动计算</span>
@@ -231,20 +224,20 @@
 
           <div class="result-stage" aria-live="polite">
             <div class="invalid-box" id="local-invalid" hidden>
-              <p class="invalid-kicker">LOCAL MASK NOT READY</p>
-              <h3>请核对基准曝光与档数</h3>
-              <p>基准曝光应为正数，档数在 0.1–5 之间；修正后结果会立即回来。</p>
+              <p class="invalid-kicker">输入有误 / CHECK INPUTS</p>
+              <h3>基准曝光与档数需要核对</h3>
+              <p>基准曝光取 0.1–7200 秒，调整档数取 0.1–5 档，并先选定加光或减光。改正后结果立即恢复。</p>
               <ul id="local-issues"></ul>
             </div>
             <article class="result-card result-card--local" id="local-result">
-              <div class="result-top"><span class="result-tag">LOCAL / 局部</span><span class="status">实时精算</span></div>
+              <div class="result-top"><span class="result-tag">局部加减光 / LOCAL</span><span class="status">随输入更新</span></div>
               <p class="result-context" id="local-context"></p>
               <p class="result-caption" id="local-caption"></p>
               <p class="result-headline"><span id="local-headline"></span><small>秒</small></p>
               <p class="result-deck" id="local-deck"></p>
               <div class="local-visual" aria-hidden="true">
-                <div class="local-base"><span>基准曝光</span><i id="local-bar-base"></i><b id="local-base-label"></b></div>
-                <div class="local-accent-row"><span id="local-accent-label"></span><i id="local-bar-accent"></i><b id="local-accent-value"></b></div>
+                <div class="local-base"><span>基准曝光</span><i class="local-track"><span id="local-bar-base"></span></i><b id="local-base-label"></b></div>
+                <div class="local-accent-row"><span id="local-accent-label"></span><i class="local-track"><span id="local-bar-accent"></span></i><b id="local-accent-value"></b></div>
                 <div class="local-axis"><span>0</span><span id="local-axis-max"></span></div>
               </div>
               <div class="metric-grid">
@@ -257,7 +250,7 @@
                 <ol class="steps" id="local-steps"></ol>
               </div>
               <p class="result-note" id="local-note"></p>
-              <button class="copy-btn" type="button" data-copy="local"><span aria-hidden="true">▣</span> 复制这张局部曝光单</button>
+              <button class="copy-btn" type="button" data-copy="local"><span class="copy-mark" aria-hidden="true">▣</span> 复制这张局部曝光单</button>
             </article>
           </div>
         </section>
@@ -265,12 +258,12 @@
         <section class="mode-panel" id="panel-strip" role="tabpanel" aria-labelledby="tab-strip" tabindex="0" hidden>
           <form class="input-sheet" id="strip-form" novalidate autocomplete="off">
             <div class="sheet-intro">
-              <p class="kicker">TEST STRIP / 03</p>
-              <h2>把一张相纸分成若干格，<br>排出一张等档测试条。</h2>
-              <p>输入最短与最长曝光，自动生成等档间距的揭纸时刻表。所有格共用同一条总时间线，适合在正式放相前确定合适的曝光范围。</p>
+              <p class="kicker"><span>03</span> TEST STRIP / 测试条</p>
+              <h2>把相纸分成等档的几条，排出揭纸时刻表</h2>
+              <p>输入最短与最长曝光、相纸分几格，逐行排出揭纸时刻。所有格共用同一条总时间线，用于在正式放相前定位曝光范围。</p>
             </div>
 
-            <div class="field-trio">
+            <div class="field-row field-row--three">
               <div class="field">
                 <label for="strip-shortest">最短曝光</label>
                 <div class="control"><input id="strip-shortest" name="shortest" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="4" aria-describedby="strip-shortest-error"><span class="unit">秒</span></div>
@@ -288,14 +281,14 @@
               </div>
             </div>
             <div class="preset-line">
-              <span>常用梯度</span>
+              <span class="preset-label">常用梯度</span>
               <div class="preset-row" role="group" aria-label="常用测试条梯度">
-                <button type="button" class="chip" data-strip-short="4" data-strip-long="16" data-strip-count="5">5 格 · 2 档</button>
-                <button type="button" class="chip" data-strip-short="4" data-strip-long="32" data-strip-count="7">7 格 · 3 档</button>
-                <button type="button" class="chip" data-strip-short="8" data-strip-long="32" data-strip-count="9">9 格 · 2 档</button>
+                <button type="button" class="chip" data-strip-short="4" data-strip-long="16" data-strip-count="5" aria-pressed="false">5 格 · 2 档</button>
+                <button type="button" class="chip" data-strip-short="4" data-strip-long="32" data-strip-count="7" aria-pressed="true">7 格 · 3 档</button>
+                <button type="button" class="chip" data-strip-short="8" data-strip-long="32" data-strip-count="9" aria-pressed="false">9 格 · 2 档</button>
               </div>
             </div>
-            <p class="sheet-note"><span aria-hidden="true">◉</span> 格数越多，每格档距越小。默认 4–32 秒、7 格：跨 3 档，每格 ½ 档；揭纸时刻从 0 秒排到 32 秒。</p>
+            <p class="sheet-note"><span class="note-mark" aria-hidden="true">注</span>默认 4–32 秒、7 格：跨 3 档，每格半档，揭纸从 0 秒排到 32 秒。格数取 2–12 的整数，格数越多，每格档距越小。</p>
             <div class="sheet-actions">
               <button class="reset-btn" type="button" data-reset="strip"><span aria-hidden="true">↺</span> 恢复本组默认值</button>
               <span class="live-note">输入时自动计算</span>
@@ -304,13 +297,13 @@
 
           <div class="result-stage" aria-live="polite">
             <div class="invalid-box" id="strip-invalid" hidden>
-              <p class="invalid-kicker">TEST STRIP NOT READY</p>
-              <h3>当前参数无法生成时刻表</h3>
-              <p>最长曝光必须大于最短曝光；格数取 2–12 的整数。修正后时刻表会立即恢复。</p>
+              <p class="invalid-kicker">输入有误 / CHECK INPUTS</p>
+              <h3>当前参数还不能排出时刻表</h3>
+              <p>最短曝光取 0.1–3600 秒，最长曝光取 0.2–7200 秒，且最长必须大于最短；格数取 2–12 的整数。改正后时刻表立即恢复。</p>
               <ul id="strip-issues"></ul>
             </div>
             <article class="result-card result-card--strip" id="strip-result">
-              <div class="result-top"><span class="result-tag">TEST STRIP / 试条</span><span class="status">实时精算</span></div>
+              <div class="result-top"><span class="result-tag">测试条 / TEST STRIP</span><span class="status">随输入更新</span></div>
               <p class="result-context" id="strip-context"></p>
               <p class="result-caption">等档间距</p>
               <p class="result-headline result-headline--medium"><span id="strip-headline"></span><small>档 / 格</small></p>
@@ -321,7 +314,7 @@
                 <div class="metric"><span>整段跨度</span><strong id="strip-span"></strong><small id="strip-ratio"></small></div>
               </div>
               <div class="strip-timeline">
-                <div class="timeline-head"><span>揭纸时刻表</span><small>“t = 0” 即开始曝光</small></div>
+                <div class="timeline-head"><span>揭纸时刻表</span><small>t = 0 即开始曝光</small></div>
                 <div class="strip-rows" id="strip-rows"></div>
                 <div class="timeline-finish"><span aria-hidden="true">■</span><strong id="strip-finish"></strong></div>
               </div>
@@ -329,21 +322,112 @@
                 <p class="working-title">时刻表推导</p>
                 <ol class="steps" id="strip-steps"></ol>
               </div>
-              <p class="result-note">操作：先把相纸分格并全部遮住；t = 0 只露出最久的一格并启动计时，随后按表依次揭开相邻格，到最长曝光时刻结束。格宽、光源均匀度和边缘漏光都会影响读数；这是一条定位梯，不是严格的分区曝光测试。</p>
-              <button class="copy-btn" type="button" data-copy="strip"><span aria-hidden="true">▣</span> 复制这张测试条时刻表</button>
+              <p class="result-note">先把相纸分格并全部遮住；t = 0 只揭开最久的一格并启动计时，其后照表依次揭开相邻格，到最长曝光时刻结束曝光。格宽、光源均匀度和边缘漏光都会影响读数；这是一条定位梯，只用于寻找曝光范围，不作分区曝光测试。</p>
+              <button class="copy-btn" type="button" data-copy="strip"><span class="copy-mark" aria-hidden="true">▣</span> 复制这张测试条时刻表</button>
             </article>
           </div>
         </section>
       </div>
-      <p class="privacy-line"><span aria-hidden="true">◉</span> 所有输入仅保存在当前设备的浏览器中。无账号、无统计、无广告、无第三方请求。计算结果用于曝光估算，实际放相请结合试条与设备条件核对。</p>
+      <p class="privacy-line"><span class="privacy-mark" aria-hidden="true">●</span> 输入与所选模式只保存在当前浏览器（localStorage），清除站点数据即可移除。没有账号、统计、广告或第三方请求；结果供曝光估算，请结合试条与设备条件核对。</p>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="footer-brand"><strong>印相尺</strong><span>PRINTCALC</span></div>
-    <p>为暗房放大与接触印相，提供可复核的曝光计算。</p>
-    <div class="footer-links"><a href="docs/GUIDE.html">公式、假设与边界</a><a href="https://github.com/Lucia52100/printcalc" rel="noreferrer">源代码 <span aria-hidden="true">↗</span></a></div>
+    <div class="footer-brand"><strong>印相尺</strong><span>PRINTCALC</span><small>暗房曝光计算工具</small></div>
+    <p>为传统暗房的放大与接触印相而做。离线可用，数据留在本机。</p>
+    <div class="footer-links"><a href="docs/GUIDE.html">公式、假设与边界</a><a href="https://github.com/Lucia52100/printcalc" rel="noreferrer">查看源代码 <span aria-hidden="true">↗</span></a></div>
   </footer>
+
+  <dialog class="intro-dialog" id="intro-dialog" role="dialog" aria-modal="true" aria-labelledby="intro-title" aria-describedby="intro-summary">
+    <div class="intro-sheet">
+      <header class="intro-bar">
+        <div class="intro-bar-title">
+          <span class="intro-bar-name">印相尺 / 工具介绍</span>
+          <span class="intro-bar-code">PRINTCALC FIELD NOTES — 01</span>
+        </div>
+        <button class="intro-close" id="intro-close" type="button" aria-label="关闭工具介绍">关闭 <span aria-hidden="true">×</span></button>
+      </header>
+      <div class="intro-scroll" tabindex="0" role="document" aria-label="工具介绍正文，可上下滚动">
+        <div class="intro-hero">
+          <p class="intro-kicker">使用说明 / HOW TO USE</p>
+          <h2 id="intro-title">三组暗房计算的使用说明</h2>
+          <p class="intro-summary" id="intro-summary">印相尺为传统暗房的放大曝光换算、局部加减光与等档测试条而做。输入惯用的那组数，结果随输入更新，可作为试印的起点，正式放相前仍要用试条核对；无需账号，没有网络也能计算，数值只保存在这台设备。</p>
+        </div>
+
+        <div class="intro-grid">
+          <section class="intro-section intro-section--use" aria-labelledby="intro-use-title">
+            <div class="intro-section-head"><span class="intro-no">01</span><h3 id="intro-use-title">用途</h3></div>
+            <p>给暗房放大与接触印相做曝光估算。三类计算共用一张工作台，按 <b>01 / 02 / 03</b> 或键盘左右方向键切换。</p>
+            <ul class="intro-list">
+              <li><b>放大曝光：</b>已有上一张相纸的曝光时间、放大倍率和光圈，准备换倍率或收放光圈，用它估算新的曝光秒数。</li>
+              <li><b>局部加减光：</b>整张相纸的基准曝光定了，想单独压暗或提亮一块，用它算额外加光或遮挡要多久。</li>
+              <li><b>测试条：</b>正式放相前想看看不同曝光差多少，用它把一张相纸分成若干格，排出等档间距的揭纸时刻表。</li>
+            </ul>
+          </section>
+
+          <section class="intro-section intro-section--steps" aria-labelledby="intro-steps-title">
+            <div class="intro-section-head"><span class="intro-no">02</span><h3 id="intro-steps-title">使用步骤</h3></div>
+            <ol class="intro-steps">
+              <li><b>选模式。</b>按当前要解决的问题选一组计算。点按标签，或用左右方向键、Home、End 切换。</li>
+              <li><b>填原始条件。</b>放大曝光要填旧曝光时间、旧倍率、旧光圈、新倍率、新光圈；局部加减光要选加光或减光，再填基准曝光与档数；测试条填最短曝光、最长曝光和格数。预设可一键带入常用档数或梯度。</li>
+              <li><b>读结果。</b>输入时自动重算，不必按等于号。结果单先给建议值，再列出补偿系数、分步算式、加减光示意条或逐行揭纸表。手机屏幕底部固定显示当前结果，点“看完整推算”可跳到整张结果单。</li>
+              <li><b>复制或重置。</b>点“复制”会把当前结果整理成纯文本，写入系统剪贴板，可直接粘到暗房笔记；浏览器不允许剪贴板时会在页面内尝试备用方式，仍失败会提示手动选择。点“恢复本组默认值”可还原，并在提示条消失前撤销。</li>
+            </ol>
+            <p class="intro-subnote"><b>保存与隐私：</b>三组输入、所选模式和加减光方式会自动存进当前浏览器的 localStorage，刷新或重新打开仍能恢复；清除该站点数据即可删除。没有账号、统计、广告或第三方请求。浏览器禁用存储时照常计算，只是不保存。</p>
+          </section>
+
+          <section class="intro-section intro-section--formulas" aria-labelledby="intro-formulas-title">
+            <div class="intro-section-head"><span class="intro-no">03</span><h3 id="intro-formulas-title">公式</h3></div>
+            <p>以下都按同一张相纸、同样的显影条件成立；实际放相仍建议先做试条。</p>
+            <div class="formula-block">
+              <p class="formula-label">放大曝光 / 新曝光时间</p>
+              <p class="formula-line"><var>t</var><sub>新</sub> = <var>t</var><sub>旧</sub> × [(<var>M</var><sub>新</sub> + 1) ÷ (<var>M</var><sub>旧</sub> + 1)]² × (<var>N</var><sub>新</sub> ÷ <var>N</var><sub>旧</sub>)²</p>
+              <p>其中 <var>M</var> 是放大倍率，<var>N</var> 是光圈值（如 f/8 的 8），<var>t</var> 是曝光秒数。平方项来自薄透镜与点光源近似：像距随 (1 + 倍率) 增大，照度随距离平方衰减；光圈改变通过镜头的光量。焦距在倍率比中抵消，所以不用输入。档数差按 log₂(总曝光系数) 显示。</p>
+            </div>
+            <div class="formula-block">
+              <p class="formula-label">局部加减光 / 以整张基准曝光为准</p>
+              <p class="formula-line"><b>加光 BURN：</b>额外时间 <var>t</var><sub>加</sub> = <var>t</var><sub>基</sub> × (2<sup><var>s</var></sup> − 1)　；　总操作时间 = <var>t</var><sub>基</sub> + <var>t</var><sub>加</sub></p>
+              <p class="formula-line"><b>减光 DODGE：</b>累计遮挡 <var>t</var><sub>遮</sub> = <var>t</var><sub>基</sub> × (1 − 2<sup>−<var>s</var></sup>)　；　局部保留曝光 = <var>t</var><sub>基</sub> × 2<sup>−<var>s</var></sup></p>
+              <p><var>s</var> 是调整档数。加光是在整张基准曝光之后，只给这一块额外补光；减光是在整张基准曝光期间累计遮住这一块，按完全不透光估算。</p>
+            </div>
+            <div class="formula-block">
+              <p class="formula-label">测试条 / 等档揭纸时刻</p>
+              <p class="formula-line">整段跨度 = log₂(<var>E</var><sub>长</sub> ÷ <var>E</var><sub>短</sub>)　；　每格档距 = 整段跨度 ÷ (<var>n</var> − 1)</p>
+              <p class="formula-line">某格目标曝光 <var>E</var> = <var>E</var><sub>短</sub> × (<var>E</var><sub>长</sub> ÷ <var>E</var><sub>短</sub>)<sup>(<var>k</var>−1)÷(<var>n</var>−1)</sup>　；　揭开时刻 = <var>E</var><sub>长</sub> − <var>E</var></p>
+              <p><var>n</var> 是格数，<var>k</var> 是从最亮处数起的格号。最长的一格在 t = 0 先揭开；其余各格按表依次揭开，越短曝光的格越晚揭开。</p>
+            </div>
+          </section>
+
+          <section class="intro-section intro-section--limits" aria-labelledby="intro-limits-title">
+            <div class="intro-section-head"><span class="intro-no">04</span><h3 id="intro-limits-title">边界</h3></div>
+            <ul class="intro-list intro-list--limits">
+              <li><b>放大曝光：</b>旧曝光时间取 0.1–7200 秒；旧、新放大倍率各取 0.1–40×；旧、新光圈各取 0.7–128。只接受正数，留空、零、负数或超出范围会在字段下标出原因，并暂时收起结果。</li>
+              <li><b>局部加减光：</b>基准曝光取 0.1–7200 秒，调整档数取 0.1–5 档，必须选定加光或减光。</li>
+              <li><b>测试条：</b>最短曝光取 0.1–3600 秒，最长曝光取 0.2–7200 秒，且最长必须大于最短；格数取 2–12 的整数。格数越多，每格档距越小。</li>
+              <li><b>模型边界：</b>放大换算是近似模型，未计入放大头余弦衰减、镜头透过率变化与相纸倒易律失效；大幅换倍率或换镜头后，先做试条。局部换算是按完全不漏光的遮挡与整张先曝光的顺序估算；手影边缘、工具漏光、纸基和光源角度都会改变过渡。测试条是一张共用时间线的定位梯，格宽、光源均匀度和边缘漏光都会影响读数。</li>
+              <li><b>存储与剪贴板：</b>localStorage 只保存本页三组输入、当前模式和加减光方式，不保存照片，也不会上传。复制依赖系统剪贴板；如被浏览器或权限设置拦下，可使用页面上的备用复制，或手动选择结果文字。</li>
+            </ul>
+          </section>
+
+          <section class="intro-section intro-section--tips" aria-labelledby="intro-tips-title">
+            <div class="intro-section-head"><span class="intro-no">05</span><h3 id="intro-tips-title">提示</h3></div>
+            <ul class="intro-list intro-tips-list">
+              <li>第一次上手可直接用默认示例：12 秒、5× 扩到 8× 且从 f/8 收到 f/11，结果约 51.05 秒，是原曝光时间的 4.2539 倍。</li>
+              <li>“恢复本组默认值”只还原本组，不动另外两组；提示条消失前可以撤销。</li>
+              <li>加减光先观察试条再定档数；测试条刻度和相纸边缘留白能让读数更可靠。</li>
+              <li>离线：首次在线打开后，浏览器会把页面、样式、脚本、字体与手册存入缓存；之后断网也能计算和阅读手册。更新版本会在下次在线打开时生效。</li>
+              <li>更完整的假设、算例与限制见 <a class="intro-inline-link" href="docs/GUIDE.html">公式、假设与边界</a>。</li>
+            </ul>
+          </section>
+        </div>
+
+        <div class="intro-footer">
+          <a class="intro-manual-link" id="intro-guide-link" href="docs/GUIDE.html">阅读完整手册：公式、假设与边界 <span aria-hidden="true">↗</span></a>
+          <p class="intro-footnote">印相尺 PrintCalc · 离线可用 · 数值只保存在本机</p>
+        </div>
+      </div>
+    </div>
+  </dialog>
 
   <div class="toast" id="toast" role="status" aria-live="polite" hidden>
     <span id="toast-text"></span>

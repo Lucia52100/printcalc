@@ -21,6 +21,8 @@
   let storageAvailable = true;
   let toastTimer = null;
   let lastReset = null;
+  let introReturnFocus = null;
+  const latestResults = {};
 
   function byId(id) { return document.getElementById(id); }
   function fieldsOf(mode) { return byId(`${mode}-form`).elements; }
@@ -174,8 +176,31 @@
     const node = byId(id);
     if (node) node.textContent = text;
   }
+  // Working strings are built from validated numbers only. Even so, the
+  // emphasis is applied by building text nodes instead of injecting markup.
+  function appendRich(parent, text) {
+    let bold = null;
+    for (const part of text.split(/(<\/?b>)/)) {
+      if (part === '<b>') {
+        bold = document.createElement('b');
+        parent.appendChild(bold);
+      } else if (part === '</b>') {
+        bold = null;
+      } else if (part !== '') {
+        (bold || parent).appendChild(document.createTextNode(part));
+      }
+    }
+  }
   function setList(id, entries) {
-    byId(id).innerHTML = entries.map((entry) => `<li><span>${entry}</span></li>`).join('');
+    const list = byId(id);
+    const items = entries.map((entry) => {
+      const item = document.createElement('li');
+      const span = document.createElement('span');
+      appendRich(span, entry);
+      item.appendChild(span);
+      return item;
+    });
+    list.replaceChildren(...items);
   }
 
   function renderEnlarge(r) {
@@ -275,16 +300,30 @@
     setText('strip-ratio', `曝光比 ${fmt(r.longest / r.shortest, 3)}×`);
 
     const chronological = [...r.rows].reverse();
-    byId('strip-rows').innerHTML = chronological.map((row) => {
+    const rowNodes = chronological.map((row) => {
       const level = r.rows.length === 1
         ? 1
         : Math.round(1 + ((row.number - 1) / (r.rows.length - 1)) * 11);
-      return `<div class="strip-row" data-strip-number="${row.number}">`
-        + `<span class="strip-time">${secondsLabel(row.revealAt)}</span>`
-        + `<span class="strip-detail"><strong>揭开第 ${row.number} 格</strong><small>目标曝光 ${fmt(row.exposure, 3)} 秒</small></span>`
-        + `<span class="strip-shade shade-${level}" aria-hidden="true"></span>`
-        + `</div>`;
-    }).join('');
+      const node = document.createElement('div');
+      node.className = 'strip-row';
+      node.dataset.stripNumber = String(row.number);
+      const time = document.createElement('span');
+      time.className = 'strip-time';
+      time.textContent = secondsLabel(row.revealAt);
+      const detail = document.createElement('span');
+      detail.className = 'strip-detail';
+      const title = document.createElement('strong');
+      title.textContent = `揭开第 ${row.number} 格`;
+      const exposure = document.createElement('small');
+      exposure.textContent = `目标曝光 ${fixed(row.exposure, 3)} 秒`;
+      detail.append(title, exposure);
+      const shade = document.createElement('span');
+      shade.className = `strip-shade shade-${level}`;
+      shade.setAttribute('aria-hidden', 'true');
+      node.append(time, detail, shade);
+      return node;
+    });
+    byId('strip-rows').replaceChildren(...rowNodes);
     setText('strip-finish', `t = ${secondsLabel(r.longest)} · 结束曝光，取出相纸`);
     const perStep = Math.pow(r.longest / r.shortest, 1 / (r.strips - 1));
     setList('strip-steps', [
@@ -315,6 +354,7 @@
     const data = readMode(mode);
     state[mode] = data;
     const result = MODE_FUNCTIONS[mode](data);
+    latestResults[mode] = result;
     clearErrors(mode);
     if (!result.ok) {
       showErrors(mode, result.errors);
@@ -326,7 +366,50 @@
       else renderStrip(result);
     }
     updatePresets(mode, data);
+    updateDock(mode, result);
     saveState();
+  }
+
+  function updateDock(mode, result) {
+    if (mode !== state.mode) return;
+    const dock = byId('proof-dock');
+    const label = byId('dock-label');
+    const value = byId('dock-value');
+    const unit = byId('dock-unit');
+    const link = byId('dock-link');
+    if (!dock || !label || !value || !unit || !link || !result) return;
+    dock.dataset.mode = mode;
+    let reading = '';
+    let readingUnit = '';
+    if (!result.ok) {
+      label.textContent = '输入待修正';
+      value.textContent = '—';
+      unit.textContent = '';
+      link.href = `#${mode}-invalid`;
+      link.textContent = '看输入提示 ↓';
+      return;
+    }
+    if (mode === 'enlarge') {
+      label.textContent = '建议新曝光';
+      reading = headline(result.resultTime);
+      readingUnit = '秒';
+    } else if (mode === 'local') {
+      const isBurn = result.method === 'burn';
+      label.textContent = isBurn ? '建议局部加光' : '建议局部遮挡';
+      reading = headline(isBurn ? result.extraTime : result.dodgeTime);
+      readingUnit = '秒';
+    } else {
+      label.textContent = '每格档距';
+      reading = fixed(result.stepStops, 3);
+      readingUnit = '档 / 格';
+    }
+    value.textContent = reading;
+    unit.textContent = readingUnit;
+    link.href = `#${mode}-result`;
+    const arrow = document.createElement('span');
+    arrow.setAttribute('aria-hidden', 'true');
+    arrow.textContent = '↓';
+    link.replaceChildren(document.createTextNode('看完整推算 '), arrow);
   }
 
   function activateMode(mode, options = {}) {
@@ -339,11 +422,78 @@
       button.tabIndex = active ? 0 : -1;
     }
     for (const item of MODES) byId(`panel-${item}`).hidden = item !== mode;
+    updateDock(mode, latestResults[mode]);
     if (options.save !== false) saveState();
     if (options.focus) {
       const button = document.querySelector(`[role="tab"][data-mode="${mode}"]`);
       if (button) button.focus();
     }
+  }
+
+  function introFocusable() {
+    const dialog = byId('intro-dialog');
+    return [...dialog.querySelectorAll('button, a[href], [tabindex]:not([tabindex="-1"])')]
+      .filter((node) => !node.hidden && node.getClientRects().length > 0);
+  }
+
+  function openIntro() {
+    const dialog = byId('intro-dialog');
+    if (!dialog || dialog.open) return;
+    introReturnFocus = byId('intro-trigger');
+    byId('intro-trigger').setAttribute('aria-expanded', 'true');
+    document.documentElement.classList.add('intro-open');
+    document.body.classList.add('intro-open');
+    dialog.showModal();
+    const scroller = dialog.querySelector('.intro-scroll');
+    if (scroller) scroller.scrollTop = 0;
+    const close = byId('intro-close');
+    if (close) close.focus();
+  }
+
+  function closeIntro() {
+    const dialog = byId('intro-dialog');
+    if (dialog && dialog.open) dialog.close();
+  }
+
+  function initIntro() {
+    const dialog = byId('intro-dialog');
+    const trigger = byId('intro-trigger');
+    const close = byId('intro-close');
+    if (!dialog || !trigger || !close) return;
+    trigger.addEventListener('click', openIntro);
+    close.addEventListener('click', closeIntro);
+    // A click on the dialog element itself is a click on its backdrop;
+    // clicks inside .intro-sheet keep the dialog as a non-target ancestor.
+    dialog.addEventListener('click', (event) => {
+      if (event.target === dialog) closeIntro();
+    });
+    dialog.addEventListener('cancel', (event) => {
+      event.preventDefault();
+      closeIntro();
+    });
+    dialog.addEventListener('close', () => {
+      document.documentElement.classList.remove('intro-open');
+      document.body.classList.remove('intro-open');
+      trigger.setAttribute('aria-expanded', 'false');
+      const target = introReturnFocus && introReturnFocus.isConnected ? introReturnFocus : trigger;
+      introReturnFocus = null;
+      if (target && typeof target.focus === 'function') target.focus();
+    });
+    dialog.addEventListener('keydown', (event) => {
+      if (event.key !== 'Tab') return;
+      const focusable = introFocusable();
+      if (!focusable.length) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      const current = document.activeElement;
+      if (event.shiftKey && (current === first || !dialog.contains(current))) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && (current === last || !dialog.contains(current))) {
+        event.preventDefault();
+        first.focus();
+      }
+    });
   }
 
   function hideToast() {
@@ -400,7 +550,7 @@
       `总曝光系数：${fmt(r.totalFactor, 4)}×（${signed(r.stopsDelta, 3)} 档）`,
       `建议新曝光：${headline(r.resultTime)} 秒（精算 ${fmt(r.resultTime, 4)} 秒）`,
       '提示：按薄透镜与点光源近似；大幅换倍率或换镜头后先做试条。',
-      '来自 印相尺 PrintCalc · 离线暗房计算纸',
+      '来自 印相尺 PrintCalc · 离线暗房曝光计算工具',
     ].join('\n');
   }
 
@@ -417,7 +567,7 @@
         ? '操作：整张完成基准曝光后，再只给这一块补上额外时间。'
         : '操作：整张按基准计时，期间只在这一块累计遮光。',
       '提示：手影边缘、工具漏光与纸基会改变过渡，先做试条确认。',
-      '来自 印相尺 PrintCalc · 离线暗房计算纸',
+      '来自 印相尺 PrintCalc · 离线暗房曝光计算工具',
     ].join('\n');
   }
 
@@ -432,7 +582,7 @@
     }
     lines.push(`t = ${secondsLabel(r.longest)}  结束曝光，取出相纸。`);
     lines.push('提示：按表依次揭开相邻一格；边缘漏光与格宽不均会影响读数。');
-    lines.push('来自 印相尺 PrintCalc · 离线暗房计算纸');
+    lines.push('来自 印相尺 PrintCalc · 离线暗房曝光计算工具');
     return lines.join('\n');
   }
 
@@ -470,8 +620,8 @@
       }
     }
     showToast(copied
-      ? `已复制${MODE_LABELS[mode]}单，去粘贴到暗房笔记里。`
-      : '复制没有成功，请手动选择结果文字。');
+      ? `已复制${MODE_LABELS[mode]}结果`
+      : '没能写入剪贴板，请在结果单上手动选择文字再复制。');
   }
 
   function init() {
@@ -524,6 +674,7 @@
     for (const button of document.querySelectorAll('[data-copy]')) {
       button.addEventListener('click', () => { copySummary(button.dataset.copy); });
     }
+    initIntro();
 
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.register('./sw.js').catch(() => {

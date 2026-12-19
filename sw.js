@@ -1,5 +1,5 @@
 /* Offline shell for PrintCalc. Bump CACHE when any precached public file changes. */
-const CACHE = 'printcalc-static-v1.0.0-r2';
+const CACHE = 'printcalc-static-v1.1.0-r1';
 const SHELL = [
   './',
   './index.html',
@@ -13,6 +13,7 @@ const SHELL = [
   './assets/icon-192.png',
   './assets/icon-512.png',
   './docs/GUIDE.html',
+  './docs/guide.css',
 ];
 
 self.addEventListener('install', (event) => {
